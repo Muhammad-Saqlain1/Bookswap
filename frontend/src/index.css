@@ -1,0 +1,29 @@
+/* Theme colours and shared component styles. */
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Poppins', system-ui, sans-serif;
+  --font-display: 'Poppins', system-ui, sans-serif;
+  --color-ink: #212529;
+  --color-page: #f8f9fa;
+  --color-stamp: #ff9800;
+  --color-leaf: #4caf50;
+  --color-action: #0d6efd;
+  --color-success: #198754;
+  --color-danger: #dc3545;
+  --color-warning: #ffc107;
+  --color-completed: #f1f7e6;
+}
+
+body { @apply bg-page text-ink antialiased; }
+
+@layer components {
+  .brand-gradient { @apply bg-linear-to-r from-leaf to-stamp text-white; }
+  .field { @apply w-full rounded-lg border border-ink/20 bg-white px-3 py-2 focus:border-action focus:outline-2 focus:outline-action/30; }
+  .btn { @apply rounded-lg bg-action px-5 py-2.5 font-medium text-white transition hover:brightness-110 disabled:opacity-50; }
+  .btn-light { @apply rounded-lg border border-ink/25 px-3 py-1.5 text-sm transition hover:bg-ink/5 disabled:opacity-40; }
+  .btn-success { @apply rounded-md bg-success px-4 py-1.5 text-white transition hover:brightness-110 disabled:opacity-50; }
+  .btn-danger { @apply rounded-md bg-danger px-4 py-1.5 text-white transition hover:brightness-110 disabled:opacity-50; }
+  .panel { @apply rounded-lg bg-white shadow-sm; }
+  .card { @apply rounded-xl border-t-4 border-leaf bg-white p-5 shadow-sm; }
+}
