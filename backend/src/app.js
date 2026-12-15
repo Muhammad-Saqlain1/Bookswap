@@ -11,8 +11,16 @@ import { books } from './routes/books.routes.js';
 import { covers } from './routes/covers.routes.js';
 import { requests } from './routes/requests.routes.js';
 import { stats } from './routes/stats.routes.js';
+import { cors } from 'hono/cors';
 
 const app = new Hono();
+
+app.use('/api/*', cors({
+  origin: 'https://bookswap-frontend.pages.dev',
+  allowMethods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowHeaders: ['Content-Type', 'Authorization'],
+  maxAge: 600,
+}));
 
 // Global security headers. JSON requests are limited to 16 KB; only the "List a Book"
 // upload may be larger, to carry the cover image.
