@@ -29,7 +29,7 @@ export const requests = new Hono()
  JOIN users ow ON ow.id = b.owner_id
  LEFT JOIN books o ON o.id = r.offered_book_id
  WHERE r.requester_id = $1 OR b.owner_id = $1
- ORDER BY r.created_at DESC LIMIT 100`
+ ORDER BY r.created_at DESC LIMIT 100`,
         [c.get('userId')],
       ),
     }),
