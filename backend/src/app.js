@@ -16,18 +16,28 @@ import { cors } from 'hono/cors';
 const app = new Hono();
 
 app.use('/api/*', cors({
-  origin: 'https://bookswap-frontend.pages.dev',
+  origin: (origin) => {
+    const allowed =
+      origin === 'https://bookswap-frontend.pages.dev' ||
+      /^https:\/\/[a-z0-9-]+\.bookswap-frontend\.pages\.dev$/.test(origin);
+
+    return allowed ? origin : '';
+  },
   allowMethods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
   allowHeaders: ['Content-Type', 'Authorization'],
   maxAge: 600,
 }));
 
-// Global security headers. JSON requests are limited to 16 KB; only the "List a Book"
-// upload may be larger, to carry the cover image.
+// Global security headers. Allow frontend on another origin to load cover images.
 const tooLarge = (c) => c.json({ error: 'The request is too large' }, 413);
 const jsonLimit = bodyLimit({ maxSize: 16 * 1024, onError: tooLarge });
 const uploadLimit = bodyLimit({ maxSize: COVER_MAX_BYTES + 16 * 1024, onError: tooLarge });
-app.use(secureHeaders());
+//Browser ne kaha: frontend aur backend different origins hain aur ab humne cross-origin kar diya.
+
+app.use(secureHeaders({
+  crossOriginResourcePolicy: 'cross-origin',
+}));
+
 app.use('/api/*', (c, next) =>
   (c.req.method === 'POST' && c.req.path === '/api/books' ? uploadLimit : jsonLimit)(c, next),
 );
@@ -41,7 +51,7 @@ app.use('/api/requests/*', requireAuth);
 app.route('/api/books', books);
 app.route('/api/requests', requests);
 
-// Central error handling: internal details are logged, never sent to the client.
+// Error ki tafseel server logs mein hoti hai, client ko nahi bheji jati.
 app.notFound((c) => c.json({ error: 'Not found' }, 404));
 app.onError((error, c) => {
   if (error instanceof HTTPException) return c.json({ error: error.message }, error.status);

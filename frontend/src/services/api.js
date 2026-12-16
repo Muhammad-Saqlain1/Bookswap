@@ -1,9 +1,9 @@
-
 // All backend calls and the saved login session.
 const KEY = 'bookswap.session';
 
 // Production uses Fly.io; local development uses Vite proxy.
-const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+export const API_URL =
+  (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 export const getSession = () => JSON.parse(localStorage.getItem(KEY));
 export const saveSession = (session) => localStorage.setItem(KEY, JSON.stringify(session));
