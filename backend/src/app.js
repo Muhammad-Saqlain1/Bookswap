@@ -32,8 +32,8 @@ app.use('/api/*', cors({
 const tooLarge = (c) => c.json({ error: 'The request is too large' }, 413);
 const jsonLimit = bodyLimit({ maxSize: 16 * 1024, onError: tooLarge });
 const uploadLimit = bodyLimit({ maxSize: COVER_MAX_BYTES + 16 * 1024, onError: tooLarge });
-//Browser ne kaha: frontend aur backend different origins hain aur ab humne cross-origin kar diya.
 
+//Browser ne kaha: frontend aur backend different origins hain aur ab humne cross-origin kar diya.
 app.use(secureHeaders({
   crossOriginResourcePolicy: 'cross-origin',
 }));

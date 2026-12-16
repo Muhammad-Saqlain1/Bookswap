@@ -86,8 +86,12 @@ export default function MyShelf() {
         {data?.books.length === 0 && <p>Your shelf is empty. List your first book above.</p>}
         {data?.books.map((book) => (
           <div key={book.id} className="panel flex items-center gap-4 p-3">
-            <BookCover bookId={book.id} hasCover={book.has_cover} title={book.title} className="w-12 shrink-0" />
-            <p className="flex-1"><strong>{book.title}</strong> by {book.author} ({book.status})</p>
+      <BookCover
+        coverUrl={book.cover_url}
+        hasCover={book.has_cover}
+        title={book.title}
+      />  
+      <p className="flex-1"><strong>{book.title}</strong> by {book.author} ({book.status})</p>
             {book.status === 'available' && (
               <button className="btn-light" onClick={() => run(`/books/${book.id}`, { method: 'DELETE' })}>Remove</button>
             )}

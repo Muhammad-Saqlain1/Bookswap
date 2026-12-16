@@ -77,8 +77,12 @@ export default function Browse() {
         <ul className="grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {data?.books.map((book) => (
             <li key={book.id} className="panel flex flex-col items-center gap-2 p-5 text-center">
-              <BookCover bookId={book.id} hasCover={book.has_cover} title={book.title} className="w-32" />
-              <h3 className="text-lg font-semibold">{book.title}</h3>
+        <BookCover
+           coverUrl={book.cover_url}
+           hasCover={book.has_cover}
+           title={book.title}
+        />              
+        <h3 className="text-lg font-semibold">{book.title}</h3>
               <p className="text-ink/60">By {book.author}</p>
               <button className="btn" onClick={() => openDetails(book)}>View Details</button>
             </li>

@@ -47,3 +47,10 @@ CREATE TABLE IF NOT EXISTS book_covers (
   content_type TEXT NOT NULL CHECK (content_type IN ('image/jpeg','image/png','image/webp')),
   data BYTEA NOT NULL
 );
+
+-- Cloudinary image URL and public ID
+ALTER TABLE books
+ADD COLUMN IF NOT EXISTS image_url TEXT;
+
+ALTER TABLE books
+ADD COLUMN IF NOT EXISTS image_public_id TEXT;

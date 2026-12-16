@@ -13,18 +13,23 @@ export const requests = new Hono()
   .get('/', async (c) =>
     c.json({
       requests: await query(
-        `SELECT r.id, r.status, to_char(r.due_date, 'YYYY-MM-DD') AS due_date,
-                to_char(r.created_at, 'YYYY-MM-DD') AS requested_on,
-                b.id AS book_id, b.title,
-                EXISTS (SELECT 1 FROM book_covers c WHERE c.book_id = b.id) AS has_cover, o.title AS offered_title, u.name AS requester, ow.name AS owner,
-                (b.owner_id = $1) AS incoming, b.listing_type
-         FROM requests r
-         JOIN books b ON b.id = r.book_id
-         JOIN users u ON u.id = r.requester_id
-         JOIN users ow ON ow.id = b.owner_id
-         LEFT JOIN books o ON o.id = r.offered_book_id
-         WHERE r.requester_id = $1 OR b.owner_id = $1
-         ORDER BY r.created_at DESC LIMIT 100`,
+       `SELECT r.id, r.status, to_char(r.due_date, 'YYYY-MM-DD') AS due_date,
+        to_char(r.created_at, 'YYYY-MM-DD') AS requested_on,
+        b.id AS book_id, b.title,
+        (b.image_url IS NOT NULL) AS has_cover,
+        b.image_url AS cover_url,
+        o.title AS offered_title,
+        u.name AS requester,
+        ow.name AS owner,
+        (b.owner_id = $1) AS incoming,
+        b.listing_type
+ FROM requests r
+ JOIN books b ON b.id = r.book_id
+ JOIN users u ON u.id = r.requester_id
+ JOIN users ow ON ow.id = b.owner_id
+ LEFT JOIN books o ON o.id = r.offered_book_id
+ WHERE r.requester_id = $1 OR b.owner_id = $1
+ ORDER BY r.created_at DESC LIMIT 100`
         [c.get('userId')],
       ),
     }),

@@ -37,7 +37,11 @@ function RequestCard({ request: r, run }) {
 
   return (
     <article className={`panel flex flex-wrap items-start gap-5 p-4 ${done ? 'bg-completed' : ''}`}>
-      <BookCover bookId={r.book_id} hasCover={r.has_cover} title={r.title} className="w-20 shrink-0" />
+      <BookCover
+       coverUrl={r.cover_url}
+       hasCover={r.has_cover}
+       title={r.title}
+    />
 
       <div className="min-w-0 flex-1 space-y-1">
         <h3 className="text-xl font-normal">{r.title}</h3>

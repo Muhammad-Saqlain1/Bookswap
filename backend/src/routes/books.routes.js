@@ -1,3 +1,6 @@
+
+
+
 // Book APIs: browse (search, genre, sort, pages), own shelf, add and remove.
 import { Hono } from 'hono';
 import { z } from 'zod';
@@ -43,8 +46,8 @@ const BROWSE_FILTER = `b.status = 'available' AND b.owner_id <> $1
   AND (strpos(lower(b.title), lower($2)) > 0 OR strpos(lower(b.author), lower($2)) > 0 OR $2 = '')
   AND ($3 = '' OR b.genre = $3)`;
 
-const HAS_COVER = 'EXISTS (SELECT 1 FROM book_covers c WHERE c.book_id = b.id) AS has_cover';
-
+const HAS_COVER =
+  '(b.image_url IS NOT NULL) AS has_cover, b.image_url AS cover_url';
 export const books = new Hono()
   // Browse other users' available books, with search, genre, sort and page numbers.
   .get('/', async (c) => {

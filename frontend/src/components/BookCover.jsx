@@ -1,15 +1,12 @@
-
-import { API_URL } from '../services/api.js';
-
 export default function BookCover({
-  bookId,
+  coverUrl,
   hasCover,
   title,
   className = 'w-32'
 }) {
   const shape = `aspect-[2/3] rounded-md ${className}`;
 
-  if (!hasCover) {
+  if (!hasCover || !coverUrl) {
     return (
       <div
         role="img"
@@ -23,9 +20,10 @@ export default function BookCover({
 
   return (
     <img
-      src={`${API_URL}/api/covers/${bookId}`}
+      src={coverUrl}
       alt={`Cover of ${title}`}
       loading="lazy"
+      referrerPolicy="no-referrer"
       className={`${shape} object-cover shadow-sm`}
     />
   );

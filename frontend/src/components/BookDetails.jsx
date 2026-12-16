@@ -34,8 +34,11 @@ export default function BookDetails({ book, offers, error, onRequest, onClose })
       className="m-auto max-h-[90vh] w-[min(42rem,92vw)] overflow-y-auto rounded-xl bg-white p-0 text-ink shadow-xl backdrop:bg-black/50"
     >
       <div className="flex flex-col gap-5 p-6 sm:flex-row">
-        <BookCover bookId={book.id} hasCover={book.has_cover} title={book.title} className="w-40 shrink-0 self-center sm:self-start" />
-
+       <BookCover
+        coverUrl={book.cover_url}
+        hasCover={book.has_cover}
+        title={book.title}
+      />
         <div className="min-w-0 flex-1 space-y-3">
           <h2 id="book-details-title" className="text-2xl font-semibold">{book.title}</h2>
           <p className="text-ink/60">By {book.author}</p>
