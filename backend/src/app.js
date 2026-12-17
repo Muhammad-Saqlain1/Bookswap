@@ -1,3 +1,6 @@
+import { verify } from 'hono/jwt';
+import { createMcpHandler } from '@modelcontextprotocol/server';
+import { createBookSwapMcpServer } from './mcp/server.js';
 // Hono application: middleware and API routes only (the frontend runs on its own port).
 // Kept separate from server.js so the app can be imported without opening a port.
 import { Hono } from 'hono';
@@ -50,6 +53,44 @@ app.use('/api/books/*', requireAuth);
 app.use('/api/requests/*', requireAuth);
 app.route('/api/books', books);
 app.route('/api/requests', requests);
+
+// Remote MCP endpoint protected by JWT authentication.
+
+app.all('/mcp', async (c) => {
+  const authorization = c.req.header('Authorization');
+  const token = authorization?.match(/^Bearer\s+(.+)$/i)?.[1];
+
+  if (!token) {
+    return c.json({ error: 'Authentication required' }, 401);
+  }
+
+  // Step 1: Verify JWT authentication separately.
+  let userId;
+
+  try {
+    const payload = await verify(
+      token,
+      process.env.JWT_SECRET,
+      'HS256'
+    );
+
+    userId = Number(payload.sub);
+
+    if (!Number.isSafeInteger(userId) || userId <= 0) {
+      return c.json({ error: 'Invalid authentication token' }, 401);
+    }
+  } catch (error) {
+    return c.json({ error: 'Invalid authentication token' }, 401);
+  }
+
+  // Step 2: Handle the MCP request separately.
+  const handler = createMcpHandler(() =>
+    createBookSwapMcpServer(userId)
+  );
+
+  return await handler.fetch(c.req.raw);
+});
+
 
 // Error ki tafseel server logs mein hoti hai, client ko nahi bheji jati.
 app.notFound((c) => c.json({ error: 'Not found' }, 404));

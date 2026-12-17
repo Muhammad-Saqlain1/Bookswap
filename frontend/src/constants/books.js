@@ -4,7 +4,7 @@ export const GENRES = [
   { value: 'fiction', label: 'Fiction' },
   { value: 'non-fiction', label: 'Non-Fiction' },
   { value: 'mystery', label: 'Mystery' },
-  { value: 'sci-fi', label: 'Sci-Fi' },
+  { value: 'Poetry', label: 'Poetry' },
   { value: 'fantasy', label: 'Fantasy' },
   { value: 'biography', label: 'Biography' },
 ];

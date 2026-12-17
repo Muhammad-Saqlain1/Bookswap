@@ -1,6 +1,3 @@
-
-
-
 // Book APIs: browse (search, genre, sort, pages), own shelf, add and remove.
 import { Hono } from 'hono';
 import { z } from 'zod';
