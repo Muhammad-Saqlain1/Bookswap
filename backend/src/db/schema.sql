@@ -37,7 +37,7 @@ ALTER TABLE books ADD COLUMN IF NOT EXISTS students_only BOOLEAN NOT NULL DEFAUL
 -- Nullable so books listed before these columns existed keep working; the API requires them for new books.
 -- Keep the allowed values in sync with constants/book.constants.js and the frontend.
 ALTER TABLE books ADD COLUMN IF NOT EXISTS genre TEXT
-  CHECK (genre IN ('fiction','non-fiction','mystery','Poetry','fantasy','biography'));
+  CHECK (genre IN ('fiction','non-fiction','mystery','Poetry','sci-fi','fantasy','biography'));
 ALTER TABLE books ADD COLUMN IF NOT EXISTS book_condition TEXT
   CHECK (book_condition IN ('new','like-new','good','fair'));
 

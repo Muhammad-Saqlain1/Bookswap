@@ -1,29 +1,127 @@
-/* Theme colours and shared component styles. */
 @import 'tailwindcss';
 
 @theme {
   --font-sans: 'Poppins', system-ui, sans-serif;
   --font-display: 'Poppins', system-ui, sans-serif;
-  --color-ink: #212529;
-  --color-page: #f8f9fa;
-  --color-stamp: #ff9800;
-  --color-leaf: #4caf50;
-  --color-action: #0d6efd;
+
+  --color-ink: #102a56;
+  --color-page: #f3f7ff;
+  --color-stamp: #1e40af;
+  --color-leaf: #2563eb;
+  --color-action: #1d4ed8;
   --color-success: #198754;
   --color-danger: #dc3545;
   --color-warning: #ffc107;
-  --color-completed: #f1f7e6;
+  --color-completed: #e8f0ff;
 }
 
-body { @apply bg-page text-ink antialiased; }
+body {
+  @apply bg-page text-ink antialiased;
+}
 
 @layer components {
-  .brand-gradient { @apply bg-linear-to-r from-leaf to-stamp text-white; }
-  .field { @apply w-full rounded-lg border border-ink/20 bg-white px-3 py-2 focus:border-action focus:outline-2 focus:outline-action/30; }
-  .btn { @apply rounded-lg bg-action px-5 py-2.5 font-medium text-white transition hover:brightness-110 disabled:opacity-50; }
-  .btn-light { @apply rounded-lg border border-ink/25 px-3 py-1.5 text-sm transition hover:bg-ink/5 disabled:opacity-40; }
-  .btn-success { @apply rounded-md bg-success px-4 py-1.5 text-white transition hover:brightness-110 disabled:opacity-50; }
-  .btn-danger { @apply rounded-md bg-danger px-4 py-1.5 text-white transition hover:brightness-110 disabled:opacity-50; }
-  .panel { @apply rounded-lg bg-white shadow-sm; }
-  .card { @apply rounded-xl border-t-4 border-leaf bg-white p-5 shadow-sm; }
+  .brand-gradient {
+    @apply bg-linear-to-r from-[#1e3a8a] to-[#2563eb] text-white;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-ink/20 bg-white px-3 py-2 focus:border-action focus:outline-2 focus:outline-action/30;
+  }
+
+  .btn {
+    @apply rounded-lg bg-action px-5 py-2.5 font-medium text-white transition hover:brightness-110 disabled:opacity-50;
+  }
+
+  .btn-light {
+    @apply rounded-lg border border-ink/25 px-3 py-1.5 text-sm transition hover:bg-ink/5 disabled:opacity-40;
+  }
+
+  .btn-success {
+    @apply rounded-md bg-success px-4 py-1.5 text-white transition hover:brightness-110 disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply rounded-md bg-danger px-4 py-1.5 text-white transition hover:brightness-110 disabled:opacity-50;
+  }
+
+  .panel {
+    @apply rounded-lg bg-white shadow-sm;
+  }
+
+  .card {
+    @apply rounded-xl border-t-4 border-leaf bg-white p-5 shadow-sm;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.nav-inner {
+  min-height: 76px;
+  transition: min-height .3s ease, padding .3s ease;
+}
+
+.nav-compact .nav-inner {
+  min-height: 54px;
+}
+
+.nav-compact .nav-brand {
+  font-size: 1.05rem;
+}
+
+.nav-expanded .nav-brand {
+  font-size: 1.25rem;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card,
+.panel {
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+
+.card:hover,
+.panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgb(16 42 86 / 12%);
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition-duration: .2s;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
 }

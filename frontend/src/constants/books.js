@@ -7,6 +7,7 @@ export const GENRES = [
   { value: 'Poetry', label: 'Poetry' },
   { value: 'fantasy', label: 'Fantasy' },
   { value: 'biography', label: 'Biography' },
+  { value: 'sci-fi', label: 'Sci-Fi' },
 ];
 
 export const CONDITIONS = [

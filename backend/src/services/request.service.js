@@ -75,7 +75,8 @@ export function actOnRequest(userId, requestId, action) {
       await tx(`UPDATE books SET status = 'available' WHERE id = $1`, [request.book_id]);
     }
 
-    // Accepting updates the books and closes competing requests.
+    //Request accept hone par book ka status automatically update hota hai aur 
+    // book Browse Books se remove ho jati hai.
     if (action === 'accept') {
       if (books.some((b) => b.status !== 'available')) fail(409, 'A book in this request is no longer available');
       await tx('UPDATE books SET status = $1 WHERE id = ANY($2)', [type === 'lend' ? 'lent' : 'exchanged', bookIds]);
