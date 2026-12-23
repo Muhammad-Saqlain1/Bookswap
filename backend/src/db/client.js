@@ -1,4 +1,4 @@
-// Neon (PostgreSQL) access for the whole backend: shared pool, query helper and transactions.
+// Backend ke liye Neon database connection pool, query helper aur transactions
 import { Pool } from '@neondatabase/serverless';
 
 // Shared Neon connection pool.
