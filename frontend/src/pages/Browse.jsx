@@ -14,7 +14,7 @@ export default function Browse() {
   const [selected, setSelected] = useState(null);
   const [notice, setNotice] = useState('');
 
-  // The server filters, sorts and paginates; this builds the request from the controls.
+// Controls (filters, sort, page) se server ke liye request URL tayyar karo
   const params = new URLSearchParams({ search, page });
   if (genre) params.set('genre', genre);
   if (sort) params.set('sort', sort);

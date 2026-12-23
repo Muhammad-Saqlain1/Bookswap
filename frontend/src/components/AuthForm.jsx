@@ -3,15 +3,16 @@ import { useState } from 'react';
 import { api } from '../services/api.js';
 
 export default function AuthForm({ onSignIn }) {
-  const [isNew, setIsNew] = useState(false);
+  const [isNew, setIsNew] = useState(false);//check new login or perivous.
   const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false);//loding show.
 
-  // Calls register or login depending on the current mode.
+  // Page reload roko, loading shuru karo, aur error saaf karo
   async function submit(event) {
     event.preventDefault();
     setBusy(true);
     setError('');
+    // Form data nikal kar login/register API par bhejo; agar fail ho toh error dikhao aur loading roko
     try {
       const body = Object.fromEntries(new FormData(event.target));
       onSignIn(await api(`/auth/${isNew ? 'register' : 'login'}`, { method: 'POST', body }));

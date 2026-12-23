@@ -1,0 +1,42 @@
+
+name: BookSwap Backend CI
+
+# Main branch par push ya pull request hone par run hoga
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  backend-check:
+
+    # GitHub ki Ubuntu machine
+    runs-on: ubuntu-latest
+
+    steps:
+      # Repository ka code checkout
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Node.js install
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+
+      # Backend folder mein dependencies install
+      - name: Install Dependencies
+        working-directory: ./backend
+        run: npm ci
+
+      # Project tests run
+      - name: Run Tests
+        working-directory: ./backend
+        run: npm test --if-present
+
+      # Docker image build
+      - name: Build Docker Image
+        run: docker build -t bookswap-api:latest ./backend

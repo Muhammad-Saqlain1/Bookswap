@@ -18,13 +18,15 @@ export default function MyShelf() {
   const [formError, setFormError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  // Resizes the cover, sends the form as multipart data and clears it on success.
+  // Cover image resize kar ke form upload karo aur kamyabi par form clear karo
+
   async function addBook(event) {
     event.preventDefault();
     const form = event.target;
     const body = new FormData(form);
     setFormError('');
 
+     // Cover image ko check aur resize karo; koi error aaye toh wahin ruk jao
     try {
       const cover = body.get('cover');
       if (cover.size) body.set('cover', await resizeImage(cover), 'cover.jpg');

@@ -16,7 +16,7 @@ const actionButtons = {
   return: ['Mark returned', 'btn-light'],
 };
 
-// Badge text and colour, and the label for the other person, for each request state.
+// Request status ke mutabiq badge ka rang, text aur user label tayyar karo
 function describe(r) {
   const other = r.incoming ? r.requester : r.owner;
   const lending = r.incoming ? 'Lent To' : 'Borrowed From';
@@ -30,6 +30,7 @@ function describe(r) {
   return { text: 'On loan', badge: 'bg-action text-white', party: lending, other, done: true };
 }
 
+// Ek book request ka card dikhane wala component
 function RequestCard({ request: r, run }) {
   const [open, setOpen] = useState(false);
   const { text, badge, party, other, done } = describe(r);

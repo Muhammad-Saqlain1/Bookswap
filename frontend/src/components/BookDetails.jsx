@@ -4,14 +4,19 @@ import { useEffect, useRef } from 'react';
 import { CONDITIONS, GENRES, labelOf } from '../constants/books.js';
 import BookCover from './BookCover.jsx';
 
+// Book ki details ke liye modal open karo aur check karo ke book exchange ke liye hai ya nahi
+
 export default function BookDetails({ book, offers, error, onRequest, onClose }) {
   const dialog = useRef(null);
   const isExchange = book.listing_type === 'exchange';
+
+  // Component screen par aate hi modal ko automatically khol do
 
   useEffect(() => {
     if (!dialog.current.open) dialog.current.showModal();
   }, []);
 
+// Page reload roko aur exchange offer.
   function submit(event) {
     event.preventDefault();
     onRequest(book, new FormData(event.target).get('offer') ?? undefined);
@@ -29,7 +34,7 @@ export default function BookDetails({ book, offers, error, onRequest, onClose })
       ref={dialog}
       aria-labelledby="book-details-title"
       onClose={onClose}
-      // A click on the dark backdrop targets the dialog itself, so it closes.
+      // popup
       onClick={(event) => event.target === dialog.current && dialog.current.close()}
       className="m-auto max-h-[90vh] w-[min(42rem,92vw)] overflow-y-auto rounded-xl bg-white p-0 text-ink shadow-xl backdrop:bg-black/50"
     >
@@ -39,6 +44,7 @@ export default function BookDetails({ book, offers, error, onRequest, onClose })
         hasCover={book.has_cover}
         title={book.title}
       />
+      //book author aur title name 
         <div className="min-w-0 flex-1 space-y-3">
           <h2 id="book-details-title" className="text-2xl font-semibold">{book.title}</h2>
           <p className="text-ink/60">By {book.author}</p>

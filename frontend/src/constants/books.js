@@ -1,5 +1,5 @@
-// Book options shown in forms and filters. Keep in sync with the backend
-// (backend/src/constants/book.constants.js) and db/schema.sql.
+// Forms aur filters ke liye book options — inhein backend aur database schema ke mutabiq same rakhein
+//fixed value [pore project ma use honi hai]
 export const GENRES = [
   { value: 'fiction', label: 'Fiction' },
   { value: 'non-fiction', label: 'Non-Fiction' },
